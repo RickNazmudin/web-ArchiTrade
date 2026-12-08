@@ -1,11 +1,10 @@
 import "./globals.css";
-import "../styles/grains.css";
-import { Inter } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import { cn } from "@/lib/utils";
 import { Toaster } from "sonner";
 import Footer from "@/components/modules/landing/footer";
 
-const inter = Inter({
+const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-sans",
 });
@@ -27,11 +26,10 @@ export default function RootLayout({
     <html lang="id" className="dark" suppressHydrationWarning>
       <body
         className={cn(
-          "min-h-screen bg-black antialiased flex flex-col",
-          inter.variable,
+          "min-h-screen bg-[#09090b] font-sans antialiased flex flex-col",
+          plusJakarta.variable,
         )}
       >
-        <div className="grain"></div>
         <div className="flex flex-col min-h-screen">
           <QueryProvider>
             <main className="flex-1">{children}</main>

@@ -12,6 +12,8 @@ const config: Config = {
     extend: {
       colors: {
         appPrimary: "#4863A0",
+        appPrimaryText: "#7B9AE0",
+        appAccent: "#D4A843",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
         card: {

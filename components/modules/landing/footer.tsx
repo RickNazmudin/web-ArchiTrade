@@ -74,7 +74,7 @@ export default function Footer() {
           <div className="md:col-span-5">
             <div className="mb-6">
               <span className="text-3xl font-bold tracking-tight text-white">
-                Archi<span className="text-appPrimary">Trade</span>
+                Archi<span className="text-appPrimaryText">Trade</span>
               </span>
             </div>
 
@@ -90,10 +90,10 @@ export default function Footer() {
                   href={social.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-11 h-11 flex items-center justify-center rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all hover:scale-105"
+                  className="w-11 h-11 flex items-center justify-center rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 transition-colors"
                   aria-label={social.name}
                 >
-                  <social.icon className="h-5 w-5 text-zinc-400" />
+                  <social.icon className="h-5 w-5 text-zinc-300" aria-hidden="true" />
                 </a>
               ))}
             </div>
@@ -102,37 +102,49 @@ export default function Footer() {
           {/* Contact Form */}
           <div className="md:col-span-4">
             <h3 className="font-semibold text-white mb-5 flex items-center gap-2 text-lg">
-              <Mail className="h-5 w-5 text-appPrimary" />
+              <Mail className="h-5 w-5 text-appPrimaryText" aria-hidden="true" />
               Hubungi Kami
             </h3>
 
             <form onSubmit={handleSubmit} className="space-y-4">
-              <input
-                type="email"
-                placeholder="Email Anda"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-                className="w-full px-5 py-3.5 bg-[#0d0d14] border border-white/10 rounded-2xl text-sm placeholder:text-zinc-500 focus:outline-none focus:border-appPrimary transition"
-              />
-              <textarea
-                placeholder="Tulis pesan atau pertanyaan Anda..."
-                value={message}
-                onChange={(e) => setMessage(e.target.value)}
-                required
-                rows={4}
-                className="w-full px-5 py-3.5 bg-[#0d0d14] border border-white/10 rounded-2xl text-sm placeholder:text-zinc-500 focus:outline-none focus:border-appPrimary transition resize-y"
-              />
+              <div>
+                <label htmlFor="footer-email" className="sr-only">
+                  Email Anda
+                </label>
+                <input
+                  id="footer-email"
+                  type="email"
+                  placeholder="Email Anda"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                  className="w-full px-4 py-3 bg-[#111116] border border-white/10 rounded-lg text-sm text-white placeholder:text-zinc-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-appPrimaryText focus-visible:border-appPrimaryText transition"
+                />
+              </div>
+              <div>
+                <label htmlFor="footer-message" className="sr-only">
+                  Pesan atau pertanyaan Anda
+                </label>
+                <textarea
+                  id="footer-message"
+                  placeholder="Tulis pesan atau pertanyaan Anda..."
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  required
+                  rows={4}
+                  className="w-full px-4 py-3 bg-[#111116] border border-white/10 rounded-lg text-sm text-white placeholder:text-zinc-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-appPrimaryText focus-visible:border-appPrimaryText transition resize-y"
+                />
+              </div>
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-appPrimary hover:bg-appPrimary/90 disabled:bg-appPrimary/70 text-black font-semibold py-3.5 rounded-2xl transition flex items-center justify-center gap-2"
+                className="w-full bg-appPrimary hover:bg-appPrimary/90 disabled:bg-appPrimary/70 text-white font-semibold py-3 rounded-lg transition flex items-center justify-center gap-2"
               >
                 {loading ? (
-                  <div className="h-4 w-4 border-2 border-black border-t-transparent rounded-full animate-spin" />
+                  <div className="h-4 w-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
                 ) : (
                   <>
-                    <Send className="h-4 w-4" />
+                    <Send className="h-4 w-4" aria-hidden="true" />
                     Kirim Pesan
                   </>
                 )}
@@ -178,7 +190,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-16 pt-8 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+        <div className="mt-16 pt-8 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-zinc-400">
           <p>© {new Date().getFullYear()} ArchiTrade. All Rights Reserved.</p>
           <p className="text-center md:text-right max-w-md">
             Trading melibatkan risiko kehilangan modal. Konten ini hanya untuk

@@ -101,7 +101,7 @@ export default function DashboardPage() {
         .in("status", ["active", "suspended", "pending"]);
 
       const subsMap: Record<string, any> = {};
-      
+
       if (subError) {
         const { data: fallbackSubs } = await supabase
           .from("subscriptions")
@@ -116,7 +116,7 @@ export default function DashboardPage() {
               .select("*")
               .eq("id", sub.plan_id)
               .single();
-            
+
             if (sub.mt5_account_id) {
               subsMap[sub.mt5_account_id] = { ...sub, subscription_plans: planData };
             }
@@ -308,7 +308,7 @@ export default function DashboardPage() {
       bg: "bg-rose-500/10",
     },
   ];
-    const videoTutorials = [
+  const videoTutorials = [
     {
       title: "Daftar Broker Legal",
       duration: "2 menit",
@@ -423,7 +423,7 @@ export default function DashboardPage() {
     if (mt5Data) setMt5Accounts(mt5Data);
     if (subsMapData) setActiveSubscriptions(subsMapData);
     if (notifData) setUnreadNotifs(notifData);
-    
+
     if (userData && profileData && mt5Data && subsMapData && notifData) {
       setLoading(false);
     }
@@ -522,15 +522,14 @@ export default function DashboardPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#0a0a0f] flex items-center justify-center">
+      <div className="min-h-screen bg-[#09090b] flex items-center justify-center">
         <div className="flex flex-col items-center gap-4">
-          <div className="relative w-16 h-16">
-            <div className="absolute inset-0 rounded-full border-2 border-appPrimary/20 animate-ping" />
-            <div className="absolute inset-2 rounded-full border-2 border-t-appPrimary border-appPrimary/10 animate-spin" />
-            <TrendingUp className="absolute inset-0 m-auto h-6 w-6 text-appPrimary" />
+          <div className="relative w-12 h-12 flex items-center justify-center">
+            <div className="absolute inset-0 rounded-full border-2 border-t-appPrimaryText border-white/10 animate-spin" />
+            <TrendingUp className="h-5 w-5 text-appPrimaryText" aria-hidden="true" />
           </div>
-          <p className="text-zinc-500 text-sm tracking-widest uppercase">
-            Memuat dashboard
+          <p className="text-zinc-400 text-sm">
+            Memuat dashboard...
           </p>
         </div>
       </div>
@@ -538,39 +537,42 @@ export default function DashboardPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0a0a0f] text-white font-sans">
+    <div className="min-h-screen bg-[#09090b] text-white font-sans">
       {/* HEADER */}
-      <header className="sticky top-0 z-50 bg-[#0a0a0f]/80 backdrop-blur-xl border-b border-white/5">
+      <header className="sticky top-0 z-50 bg-[#09090b]/95 border-b border-white/10">
         <div className="px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <button
+              type="button"
+              aria-label={sidebarOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
+              aria-expanded={sidebarOpen}
               onClick={() => setSidebarOpen(!sidebarOpen)}
-              className="lg:hidden p-2 rounded-lg hover:bg-white/5 transition text-zinc-400"
+              className="lg:hidden p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg hover:bg-white/5 transition text-zinc-300"
             >
               {sidebarOpen ? (
-                <X className="h-5 w-5" />
+                <X className="h-5 w-5" aria-hidden="true" />
               ) : (
-                <Menu className="h-5 w-5" />
+                <Menu className="h-5 w-5" aria-hidden="true" />
               )}
             </button>
             <Link href="/" className="flex items-center gap-2 select-none">
-              <div className="w-8 h-8 rounded-lg bg-appPrimary/10 flex items-center justify-center">
-                <TrendingUp className="h-4 w-4 text-appPrimary" />
+              <div className="w-8 h-8 rounded-lg bg-appPrimary/15 flex items-center justify-center">
+                <TrendingUp className="h-4 w-4 text-appPrimaryText" aria-hidden="true" />
               </div>
               <span className="text-lg font-bold tracking-tight">
-                Archi<span className="text-appPrimary">Trade</span>
+                Archi<span className="text-appPrimaryText">Trade</span>
               </span>
             </Link>
           </div>
 
           <div className="flex items-center gap-2">
-            <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/8">
-              <div className="w-6 h-6 rounded-full bg-appPrimary/20 flex items-center justify-center">
-                <User className="h-3.5 w-3.5 text-appPrimary" />
+            <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10">
+              <div className="w-6 h-6 rounded-md bg-appPrimary/20 flex items-center justify-center">
+                <User className="h-3.5 w-3.5 text-appPrimaryText" aria-hidden="true" />
               </div>
-              <span className="text-sm text-zinc-300">{displayName}</span>
+              <span className="text-sm text-zinc-200">{displayName}</span>
               {Object.keys(activeSubscriptions).length > 0 && (
-                <span className="text-[10px] px-1.5 py-0.5 bg-appPrimary/15 text-appPrimary rounded-full font-semibold uppercase tracking-wide">
+                <span className="text-xs px-2 py-0.5 bg-appPrimary/20 text-appPrimaryText rounded-md font-semibold">
                   {Object.keys(activeSubscriptions).length} Paket Aktif
                 </span>
               )}
@@ -670,24 +672,23 @@ export default function DashboardPage() {
           <div className="max-w-6xl mx-auto space-y-5">
             {/* Alert Notifikasi Baru */}
             {unreadNotifs.length > 0 && (
-              <div className="bg-violet-500/10 border border-violet-500/20 rounded-2xl p-4 flex items-center justify-between gap-4 shadow-[0_0_20px_rgba(139,92,246,0.1)]">
+              <div className="bg-[#111116] border border-appPrimary/40 rounded-xl p-4 flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-violet-500 flex items-center justify-center text-white shrink-0 animate-pulse shadow-[0_0_15px_rgba(139,92,246,0.3)]">
-                    <Bell className="h-5 w-5" />
+                  <div className="w-10 h-10 rounded-lg bg-appPrimary flex items-center justify-center text-white shrink-0">
+                    <Bell className="h-5 w-5" aria-hidden="true" />
                   </div>
                   <div className="min-w-0">
-                    <h3 className="text-violet-400 font-bold text-sm flex items-center gap-2">
+                    <h3 className="text-appPrimaryText font-bold text-sm">
                       Pesan Baru ({unreadNotifs.length})
-                      <Sparkles className="h-3 w-3" />
                     </h3>
-                    <p className="text-violet-400/70 text-[11px] leading-tight truncate max-w-[180px] sm:max-w-md">
+                    <p className="text-zinc-300 text-xs leading-tight truncate max-w-[180px] sm:max-w-md">
                       {unreadNotifs[0].title}: {unreadNotifs[0].message}
                     </p>
                   </div>
                 </div>
                 <Link
                   href="/notifications"
-                  className="px-4 py-2 bg-violet-600 hover:bg-violet-700 text-white text-[10px] font-bold rounded-lg transition whitespace-nowrap uppercase tracking-wider"
+                  className="px-4 py-2 bg-appPrimary hover:bg-appPrimary/90 text-white text-xs font-semibold rounded-lg transition whitespace-nowrap"
                 >
                   Buka Pesan
                 </Link>
@@ -696,14 +697,14 @@ export default function DashboardPage() {
 
             {/* Banner Suspended */}
             {Object.values(activeSubscriptions).some(s => s.status === "suspended") && (
-              <div className="bg-red-500/10 border border-red-500/20 rounded-2xl p-4 flex items-center justify-between gap-4 animate-pulse">
+              <div className="bg-red-500/10 border border-red-500/30 rounded-xl p-4 flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-red-500 flex items-center justify-center text-white shrink-0">
-                    <AlertCircle className="h-6 w-6" />
+                  <div className="w-10 h-10 rounded-lg bg-red-600 flex items-center justify-center text-white shrink-0">
+                    <AlertCircle className="h-5 w-5" aria-hidden="true" />
                   </div>
                   <div>
-                    <h3 className="text-red-400 font-bold text-sm">Akun Ditangguhkan</h3>
-                    <p className="text-red-400/70 text-[11px] leading-tight">Anda memiliki tagihan profit sharing yang belum dibayar. Aktivitas EA Robot sedang non-aktif sementara.</p>
+                    <h3 className="text-red-300 font-bold text-sm">Akun Ditangguhkan</h3>
+                    <p className="text-red-200/80 text-xs leading-tight">Anda memiliki tagihan profit sharing yang belum dibayar. Aktivitas EA Robot sedang non-aktif sementara.</p>
                   </div>
                 </div>
                 <Link
@@ -784,7 +785,7 @@ export default function DashboardPage() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
               {/* MT5 Card */}
               <div className="rounded-2xl bg-[#0d0d14] border border-white/6 overflow-hidden">
-                 <div className="px-6 py-5 flex items-center justify-between border-b border-white/5">
+                <div className="px-6 py-5 flex items-center justify-between border-b border-white/5">
                   <div className="flex items-center gap-3">
                     <div className="w-9 h-9 rounded-xl bg-blue-500/10 flex items-center justify-center">
                       <Wallet
@@ -854,11 +855,10 @@ export default function DashboardPage() {
                               </div>
 
                               {sub ? (
-                                <div className={`px-3 py-2 rounded-xl text-[10px] font-bold border flex items-center justify-between ${
-                                  sub.status === "active" ? "bg-emerald-500/5 border-emerald-500/10 text-emerald-400" :
-                                  sub.status === "suspended" ? "bg-red-500/5 border-red-500/10 text-red-400" :
-                                  "bg-amber-500/5 border-amber-500/10 text-amber-400"
-                                }`}>
+                                <div className={`px-3 py-2 rounded-xl text-[10px] font-bold border flex items-center justify-between ${sub.status === "active" ? "bg-emerald-500/5 border-emerald-500/10 text-emerald-400" :
+                                    sub.status === "suspended" ? "bg-red-500/5 border-red-500/10 text-red-400" :
+                                      "bg-amber-500/5 border-amber-500/10 text-amber-400"
+                                  }`}>
                                   <div className="flex items-center gap-1.5">
                                     <Crown className="h-3 w-3" />
                                     <span>{sub.subscription_plans?.name}</span>
@@ -900,9 +900,9 @@ export default function DashboardPage() {
                   ) : (
                     <form onSubmit={saveMt5} className="space-y-3">
                       <div className="flex items-center justify-between mb-1">
-                         <p className="text-[10px] font-bold text-appPrimary uppercase tracking-widest">
-                           {editingMt5Id ? "Update Account" : "Add New MT5"}
-                         </p>
+                        <p className="text-[10px] font-bold text-appPrimary uppercase tracking-widest">
+                          {editingMt5Id ? "Update Account" : "Add New MT5"}
+                        </p>
                       </div>
                       <input
                         type="text"
@@ -1193,13 +1193,13 @@ export default function DashboardPage() {
                       ))}
                     </div>
                     {!Object.values(activeSubscriptions).some(s => s.subscription_plans?.name === tier.name) && (
-                        <Link
-                          href="/subscription"
-                          className="block w-full text-center mt-5 bg-white/5 hover:bg-white/8 text-white py-2.5 rounded-xl text-sm transition font-medium"
-                        >
-                          Pilih Paket
-                        </Link>
-                      )}
+                      <Link
+                        href="/subscription"
+                        className="block w-full text-center mt-5 bg-white/5 hover:bg-white/8 text-white py-2.5 rounded-xl text-sm transition font-medium"
+                      >
+                        Pilih Paket
+                      </Link>
+                    )}
                   </div>
                 ))}
               </div>

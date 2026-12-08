@@ -2,6 +2,18 @@ import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { createSupabaseAdmin } from "@/lib/supabase/server";
+import { z } from "zod";
+
+const createInvoiceSchema = z.object({
+  user_id: z.string().uuid(),
+  subscription_id: z.string().uuid(),
+  amount_idr: z.coerce.number().finite().nonnegative(),
+  amount_usd: z.coerce.number().finite().nonnegative(),
+  profit_usd_ref: z.coerce.number().finite().nonnegative(),
+  month: z.coerce.number().int().min(1).max(12),
+  year: z.coerce.number().int().min(2020).max(2100),
+  message: z.string().trim().min(1).max(1000),
+});
 
 export async function POST(request: Request) {
   try {
@@ -43,21 +55,24 @@ export async function POST(request: Request) {
     }
 
     const body = await request.json();
-    const { 
-      user_id, 
-      subscription_id, 
-      amount_idr, 
-      amount_usd, 
-      profit_usd_ref, 
-      month, 
+    const parsed = createInvoiceSchema.safeParse(body);
+    if (!parsed.success) {
+      return NextResponse.json(
+        { error: "Invalid invoice payload" },
+        { status: 400 },
+      );
+    }
+
+    const {
+      user_id,
+      subscription_id,
+      amount_idr,
+      amount_usd,
+      profit_usd_ref,
+      month,
       year,
       message,
-      email
-    } = body;
-
-    if (!user_id || !subscription_id) {
-      return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
-    }
+    } = parsed.data;
 
     const adminClient = createSupabaseAdmin();
     if (!adminClient) {

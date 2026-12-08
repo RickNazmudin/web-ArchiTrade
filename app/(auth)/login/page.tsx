@@ -134,11 +134,10 @@ export default function LoginPage() {
     backgroundColor: "#13131a",
     color: "#ffffff",
     caretColor: "#ffffff",
-    borderColor: "rgba(255,255,255,0.08)",
+    borderColor: "rgba(255,255,255,0.12)",
     borderWidth: 1,
     borderStyle: "solid",
-    borderRadius: "0.875rem",
-    outline: "none",
+    borderRadius: "0.5rem",
     width: "100%",
     paddingTop: "0.875rem",
     paddingBottom: "0.875rem",
@@ -150,34 +149,8 @@ export default function LoginPage() {
   return (
     <div
       className="min-h-screen flex items-center justify-center px-4 py-12 relative overflow-hidden"
-      style={{ backgroundColor: "#0a0a0f" }}
+      style={{ backgroundColor: "#09090b" }}
     >
-      {/* Background glow blobs - Hidden on mobile for performance */}
-      <div
-        className="hidden md:block absolute top-[-20%] left-[-10%] w-[500px] h-[500px] rounded-full blur-[120px] pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(var(--color-appPrimary-rgb, 34,197,94),0.06) 0%, transparent 70%)",
-        }}
-      />
-      <div
-        className="hidden md:block absolute bottom-[-20%] right-[-10%] w-[400px] h-[400px] rounded-full blur-[100px] pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(99,102,241,0.05) 0%, transparent 70%)",
-        }}
-      />
-
-      {/* Grid texture */}
-      <div
-        className="absolute inset-0 pointer-events-none opacity-[0.02]"
-        style={{
-          backgroundImage:
-            "linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)",
-          backgroundSize: "40px 40px",
-        }}
-      />
-
       <div className="relative w-full max-w-sm">
         {/* Logo */}
         <div className="text-center mb-8">
@@ -186,27 +159,21 @@ export default function LoginPage() {
             className="inline-flex items-center gap-2 select-none"
           >
             <span className="text-xl font-bold text-white tracking-tight">
-              Archi<span className="text-appPrimary">Trade</span>
+              Archi<span className="text-appPrimaryText">Trade</span>
             </span>
           </Link>
         </div>
 
         {/* Card */}
         <div
-          className="rounded-2xl p-7 sm:p-8 backdrop-blur-[12px] md:backdrop-blur-[20px]"
-          style={{
-            background: "rgba(13,13,20,0.85)",
-            border: "1px solid rgba(255,255,255,0.07)",
-            boxShadow:
-              "0 0 0 1px rgba(255,255,255,0.03), 0 32px 64px rgba(0,0,0,0.5)",
-          }}
+          className="rounded-xl p-7 sm:p-8 bg-[#111116] border border-white/10"
         >
           {/* Heading */}
           <div className="mb-7">
             <h1 className="text-2xl font-extrabold text-white tracking-tight">
               Masuk ke Akun
             </h1>
-            <p className="text-zinc-500 text-sm mt-1">
+            <p className="text-zinc-400 text-sm mt-1">
               Selamat datang kembali, trader
             </p>
           </div>

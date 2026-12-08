@@ -37,7 +37,7 @@ export async function GET() {
 
     const { data, error } = await db
       .from("mt5_accounts")
-      .select("*")
+      .select("id, user_id, mt5_id, mt5_server, created_at")
       .eq("user_id", user.id);
 
     if (error) throw error;

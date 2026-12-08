@@ -58,6 +58,18 @@ export async function middleware(request: NextRequest) {
         return NextResponse.redirect(url);
       }
 
+      if (pathname.startsWith("/admin") && user) {
+        const { data: profile } = await supabase
+          .from("profiles")
+          .select("role")
+          .eq("id", user.id)
+          .single();
+
+        if (profile?.role !== "admin") {
+          return NextResponse.redirect(new URL("/dashboard", request.url));
+        }
+      }
+
       if (isAuthPage && user) {
         // Redirect to dashboard if trying to access login/register while logged in
         const profile = await supabase.from("profiles").select("role").eq("id", user.id).single();

@@ -1,263 +1,285 @@
 "use client";
 
-import { useState, useEffect } from "react";
 import Header from "@/components/ui/header";
 import {
   HeroVideoDialogWrapper,
-  WorldMapWrapper,
-  MarqueeWrapper,
   ToolsMarqueeWrapper,
-  TextRevealWrapper,
-  CardScrollWrapper,
 } from "@/components/modules/landing/client-wrapper";
-import ScrollAnimation from "@/components/ui/scroll-animation";
-import Testimonial from "@/components/modules/landing/Testimonial";
 import Faq from "@/components/modules/landing/Faq";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 import Image from "next/image";
-import { ChevronRight, Shield, Zap, Globe, Users } from "lucide-react";
+import { Shield, Globe, Users, Bot } from "lucide-react";
 
-// Simple card component for mobile to replace heavy scroll
-const SimpleCardList = () => {
-  const projects = [
-    { title: "Ebook Eksklusif", description: "Trading Forex dari Nol Panduan Lengkap untuk Pemula.", link: "/images/ebook1.webp" },
-    { title: "Pandangan Harian", description: "Analisa Market Forex dan Crypto Terkini.", link: "/images/outlook.webp" },
-    { title: "Forum Diskusi", description: "Komunitas trader aktif untuk belajar dan berkolaborasi.", link: "/images/diskusi.webp" },
-  ];
-
-  return (
-    <div className="flex flex-col gap-6 px-4">
-      {projects.map((p, i) => (
-        <div key={i} className="bg-zinc-900 border border-white/5 p-6 rounded-2xl">
-          <div className="relative h-40 w-full mb-4 rounded-xl overflow-hidden">
-            <Image src={p.link} alt={p.title} fill className="object-cover" />
-          </div>
-          <h3 className="text-xl font-bold text-white mb-2">{p.title}</h3>
-          <p className="text-zinc-400 text-sm mb-4">{p.description}</p>
-          <button className="text-appPrimary text-sm font-medium underline">Selengkapnya</button>
-        </div>
-      ))}
-    </div>
-  );
-};
+const mobileServices = [
+  {
+    title: "Ebook Panduan Forex",
+    description: "Materi terstruktur dari dasar price action hingga manajemen risiko.",
+    href: "/services",
+    image: "/images/ebook1.webp",
+  },
+  {
+    title: "Daily Market Outlook",
+    description: "Analisis teknikal dan fundamental harian untuk pair utama.",
+    href: "/daily-outlook",
+    image: "/images/outlook.webp",
+  },
+  {
+    title: "Forum Diskusi Trader",
+    description: "Ruang diskusi aktif untuk evaluasi setup dan strategi trading.",
+    href: "/register",
+    image: "/images/diskusi.webp",
+  },
+];
 
 export default function Page() {
-  const [isMobile, setIsMobile] = useState(false);
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-    const checkMobile = () => setIsMobile(window.innerWidth < 768);
-    checkMobile();
-    window.addEventListener("resize", checkMobile);
-    return () => window.removeEventListener("resize", checkMobile);
-  }, []);
-
-  // Return a simplified version for server-side or initial mount to avoid hydration mismatch
-  if (!mounted) return <div className="bg-black min-h-screen" />;
-
   return (
-    <div className="relative w-full bg-black">
+    <div className="relative w-full bg-[#09090b] text-zinc-50">
       <Header />
 
-      {/* Hero Section */}
-      <section className="relative pt-20 md:pt-32 pb-20 md:pb-40 overflow-hidden min-h-[80vh] md:min-h-screen flex items-center">
-        {/* Background Layer */}
-        <div className="absolute inset-0 z-0">
-          <div className="absolute inset-0 bg-black z-10 opacity-70 md:opacity-60" />
-          {!isMobile ? (
-            <Image 
-              src="/trading_dashboard_hero.png" 
-              alt="Background" 
-              fill
-              priority
-              className="object-cover object-center md:object-right opacity-40 scale-110"
-            />
-          ) : (
-            <Image 
-              src="/trading_dashboard_hero.png" 
-              alt="Background" 
-              fill
-              priority
-              className="object-cover object-center opacity-30"
-            />
-          )}
-          <div className="absolute inset-0 bg-gradient-to-b from-black via-transparent to-black z-20" />
-          {!isMobile && <div className="absolute inset-0 bg-grid-white opacity-10 z-30" />}
+      {/* Hero Section: Asymmetric editorial layout */}
+      <section className="relative pt-28 pb-16 md:pt-36 md:pb-24 overflow-hidden border-b border-white/10">
+        <div className="absolute inset-0 z-0 pointer-events-none">
+          <Image
+            src="/trading_dashboard_hero.png"
+            alt="Tampilan dashboard trading ArchiTrade"
+            fill
+            priority
+            className="object-cover object-center md:object-right opacity-25"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#09090b] via-[#09090b]/85 to-[#09090b]/60" />
         </div>
 
-        <div className="container relative mx-auto px-4 z-40">
-          <div className="max-w-5xl mx-auto text-center">
-            <ScrollAnimation direction="up" delay={0.1}>
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass-card text-[10px] md:text-sm text-zinc-300 mb-6 md:mb-10 border border-white/10">
-                {!isMobile && (
-                  <span className="relative flex h-1.5 w-1.5 md:h-2 md:w-2">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-appPrimary opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-1.5 w-1.5 md:h-2 md:w-2 bg-appPrimary"></span>
-                  </span>
-                )}
-                <span className="font-medium tracking-widest uppercase">Elite Trading Ecosystem</span>
-              </div>
-            </ScrollAnimation>
-
-            <ScrollAnimation direction="up" delay={0.2}>
-              <h1 className="text-3xl sm:text-6xl md:text-8xl lg:text-9xl font-black tracking-tight text-white mb-6 md:mb-8 leading-tight md:leading-[0.9]">
-                REVOLUSI <br className="hidden sm:block" />
-                <span className="text-gradient-gold">TRADING ANDA</span>
+        <div className="container relative mx-auto px-4 sm:px-6 max-w-6xl z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end">
+            <div className="lg:col-span-7">
+              <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white leading-[1.08] mb-6">
+                Eksekusi Trading Terstruktur dengan{" "}
+                <span className="text-appPrimaryText">EA Copytrade</span> dan
+                Analisis Harian
               </h1>
-            </ScrollAnimation>
 
-            <ScrollAnimation direction="up" delay={0.3}>
-              <p className="max-w-3xl mx-auto text-sm md:text-xl lg:text-2xl text-zinc-400 md:text-zinc-300 mb-8 md:mb-16 leading-relaxed font-light px-4">
-                Maksimalkan profit dengan <span className="text-appPrimary font-medium">EA Copytrade</span> otomatis dan bimbingan komunitas profesional.
+              <p className="text-base sm:text-lg text-zinc-300 max-w-2xl leading-relaxed mb-8">
+                ArchiTrade menggabungkan sistem EA otomatis, panduan risiko
+                terukur, dan komunitas trader aktif dalam satu platform kerja.
               </p>
-            </ScrollAnimation>
 
-            <ScrollAnimation direction="up" delay={0.4}>
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-4 md:gap-6 mb-12 md:mb-24">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
                 <Link
                   href="/register"
                   className={cn(
                     buttonVariants({ size: "lg" }),
-                    "w-full sm:w-auto h-14 md:h-16 px-8 md:px-10 text-lg font-bold bg-appPrimary hover:bg-appPrimary/90 text-black rounded-full transition-all"
+                    "h-12 px-7 text-base font-semibold bg-appPrimary hover:bg-appPrimary/90 text-white rounded-lg transition-colors",
                   )}
                 >
-                  Mulai Sekarang
-                  <ChevronRight className="ml-2 w-5 h-5" />
+                  Daftar Akun Trading
                 </Link>
                 <Link
                   href="/services"
                   className={cn(
                     buttonVariants({ variant: "outline", size: "lg" }),
-                    "w-full sm:w-auto h-14 md:h-16 px-8 md:px-10 text-lg font-bold border-white/20 hover:bg-white/10 text-white rounded-full backdrop-blur-md"
+                    "h-12 px-7 text-base font-semibold border-zinc-700 hover:bg-zinc-800/80 text-zinc-100 rounded-lg transition-colors",
                   )}
                 >
-                  Explore Layanan
+                  Lihat Layanan EA
                 </Link>
               </div>
-            </ScrollAnimation>
+            </div>
 
-            {/* Service Highlights Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 max-w-4xl mx-auto px-2">
-              <ScrollAnimation direction="up" delay={0.5}>
-                <div className="bg-zinc-900/50 p-6 rounded-2xl border border-white/5">
-                  <Zap className="w-8 h-8 text-appPrimary mb-3" />
-                  <h3 className="text-white font-bold text-lg mb-1">EA Copytrade</h3>
-                  <p className="text-zinc-500 text-xs md:text-sm">Copy transaksi trader ahli secara otomatis 24/5.</p>
+            {/* Structured Capability List (replaces uniform 3-card row) */}
+            <div className="lg:col-span-5 bg-[#111116] border border-white/10 rounded-xl p-6 space-y-5">
+              <div className="flex items-start gap-4 pb-4 border-b border-white/10">
+                <Bot className="w-5 h-5 text-appPrimaryText mt-0.5 shrink-0" />
+                <div>
+                  <h2 className="text-base font-semibold text-white">
+                    EA Copytrade Otomatis
+                  </h2>
+                  <p className="text-sm text-zinc-400 mt-1">
+                    Sinkronisasi eksekusi langsung ke akun MT5 dengan manajemen
+                    risiko dan dukungan VPS.
+                  </p>
                 </div>
-              </ScrollAnimation>
-              
-              <ScrollAnimation direction="up" delay={0.6}>
-                <div className="bg-zinc-900/50 p-6 rounded-2xl border border-white/5">
-                  <Globe className="w-8 h-8 text-appPrimary mb-3" />
-                  <h3 className="text-white font-bold text-lg mb-1">Daily Outlook</h3>
-                  <p className="text-zinc-500 text-xs md:text-sm">Analisis pasar harian mendalam untuk setiap entry Anda.</p>
-                </div>
-              </ScrollAnimation>
+              </div>
 
-              <ScrollAnimation direction="up" delay={0.7}>
-                <div className="bg-zinc-900/50 p-6 rounded-2xl border border-white/5">
-                  <Users className="w-8 h-8 text-appPrimary mb-3" />
-                  <h3 className="text-white font-bold text-lg mb-1">Komunitas Pro</h3>
-                  <p className="text-zinc-500 text-xs md:text-sm">Networking bersama ratusan trader profesional.</p>
+              <div className="flex items-start gap-4 pb-4 border-b border-white/10">
+                <Globe className="w-5 h-5 text-appPrimaryText mt-0.5 shrink-0" />
+                <div>
+                  <h2 className="text-base font-semibold text-white">
+                    Daily Market Outlook
+                  </h2>
+                  <p className="text-sm text-zinc-400 mt-1">
+                    Pemetaan skenario harian untuk pair utama sebelum sesi
+                    market aktif.
+                  </p>
                 </div>
-              </ScrollAnimation>
+              </div>
+
+              <div className="flex items-start gap-4">
+                <Users className="w-5 h-5 text-appPrimaryText mt-0.5 shrink-0" />
+                <div>
+                  <h2 className="text-base font-semibold text-white">
+                    Diskusi Komunitas
+                  </h2>
+                  <p className="text-sm text-zinc-400 mt-1">
+                    Evaluasi setup dan manajemen modal bersama trader aktif
+                    lainnya.
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Video Preview - Skip on Mobile if needed, or keep simple */}
-      {/* Video Preview (Partner Section) - Restore for mobile but keep light */}
-      <section className="py-12 md:py-24 relative bg-black">
-        <div className="container mx-auto px-4">
+      {/* Video Preview */}
+      <section className="py-12 md:py-20 bg-[#09090b]">
+        <div className="container mx-auto px-4 max-w-6xl">
           <HeroVideoDialogWrapper />
         </div>
       </section>
 
-      {/* Stats/Marquee */}
-      <section className="py-8 md:py-12 border-y border-zinc-900 bg-zinc-950/50">
-        <MarqueeWrapper />
-      </section>
-
-      {/* World Map Section - SKIP ON MOBILE */}
-      {!isMobile && (
-        <section className="py-24 bg-black overflow-hidden">
-          <div className="container mx-auto px-4">
-            <div className="text-center mb-16">
-              <h2 className="text-3xl md:text-5xl font-bold text-white mb-4 tracking-tight">Koneksi Global</h2>
-              <p className="text-zinc-500">Menghubungkan trader dari seluruh penjuru dunia.</p>
-            </div>
-            <WorldMapWrapper />
+      {/* Global Market Coverage (lightweight native grid, zero SVG/JS lag) */}
+      <section className="py-16 md:py-24 bg-[#09090b] border-t border-white/10">
+        <div className="container mx-auto px-4 max-w-6xl">
+          <div className="max-w-2xl mb-10">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-3 tracking-tight">
+              Akses Pasar Lintas Sesi
+            </h2>
+            <p className="text-zinc-400 text-base">
+              Mendukung pemantauan sesi Asia, London, hingga New York untuk
+              eksekusi yang konsisten.
+            </p>
           </div>
-        </section>
-      )}
-
-      {/* Features Grid */}
-      <section className="py-16 md:py-24 bg-zinc-950">
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
-            <div className="p-6 md:p-8 rounded-3xl bg-black border border-zinc-900">
-              <Shield className="w-6 h-6 text-appPrimary mb-4" />
-              <h3 className="text-lg font-bold text-white mb-2">Aman & Terpercaya</h3>
-              <p className="text-zinc-500 text-sm leading-relaxed">Sistem enkripsi tingkat tinggi untuk menjaga data Anda.</p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="p-6 rounded-xl bg-[#111116] border border-white/10">
+              <p className="text-base font-semibold text-white">Sesi Asia</p>
+              <p className="text-sm text-zinc-400 mt-1.5">
+                Persiapan level kunci dan pemetaan outlook pagi hari sebelum
+                pembukaan Eropa.
+              </p>
             </div>
-            <div className="p-6 md:p-8 rounded-3xl bg-black border border-zinc-900">
-              <Zap className="w-6 h-6 text-blue-400 mb-4" />
-              <h3 className="text-lg font-bold text-white mb-2">Eksekusi Cepat</h3>
-              <p className="text-zinc-500 text-sm leading-relaxed">Infrastruktur trading dengan latensi rendah.</p>
+            <div className="p-6 rounded-xl bg-[#111116] border border-white/10">
+              <p className="text-base font-semibold text-white">Sesi London</p>
+              <p className="text-sm text-zinc-400 mt-1.5">
+                Pemantauan likuiditas dan konfirmasi struktur arah di awal sesi
+                Eropa.
+              </p>
             </div>
-            <div className="p-6 md:p-8 rounded-3xl bg-black border border-zinc-900">
-              <Users className="w-6 h-6 text-purple-400 mb-4" />
-              <h3 className="text-lg font-bold text-white mb-2">Support Komunitas</h3>
-              <p className="text-zinc-500 text-sm leading-relaxed">Diskusi aktif 24/7 dengan sesama trader.</p>
+            <div className="p-6 rounded-xl bg-[#111116] border border-white/10">
+              <p className="text-base font-semibold text-white">Sesi New York</p>
+              <p className="text-sm text-zinc-400 mt-1.5">
+                Eksekusi overlap sesi dengan volatilitas utama dan manajemen
+                risiko terukur.
+              </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Text Reveal / Vision - SKIP ON MOBILE */}
-      {!isMobile && (
-        <section className="py-32">
-          <TextRevealWrapper />
-        </section>
-      )}
+      {/* Core Infrastructure Highlights (varied 2-column split) */}
+      <section className="py-16 md:py-24 bg-[#0d0d14] border-y border-white/10">
+        <div className="container mx-auto px-4 max-w-6xl">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="lg:col-span-5">
+              <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight mb-3">
+                Dirancang untuk Keamanan Akun dan Kejelasan Data
+              </h2>
+              <p className="text-zinc-400 text-base leading-relaxed">
+                Setiap akun MT5 terhubung dengan enkripsi kredensial dan
+                pemantauan status langganan langsung dari dashboard.
+              </p>
+            </div>
 
-      {/* Card Scroll Section - REPLACE ON MOBILE */}
-      <section className="py-16 md:py-24 bg-black">
-        <div className="container mx-auto">
-          {!isMobile ? (
-            <CardScrollWrapper />
-          ) : (
-            <div className="flex flex-col gap-8">
-              <div className="text-center px-4 mb-8">
-                <h2 className="text-3xl font-bold text-white mb-2">Layanan Kami</h2>
-                <p className="text-zinc-500 text-sm">Berbagai fasilitas untuk mendukung trading Anda.</p>
+            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="p-6 rounded-xl bg-[#111116] border border-white/10">
+                <Shield className="w-5 h-5 text-appPrimaryText mb-3" />
+                <h3 className="text-base font-bold text-white mb-1.5">
+                  Kredensial Terenkripsi
+                </h3>
+                <p className="text-zinc-400 text-sm leading-relaxed">
+                  Data koneksi MT5 disimpan terenkripsi dan hanya digunakan
+                  untuk sinkronisasi layanan EA.
+                </p>
               </div>
-              <SimpleCardList />
+              <div className="p-6 rounded-xl bg-[#111116] border border-white/10">
+                <Users className="w-5 h-5 text-appAccent mb-3" />
+                <h3 className="text-base font-bold text-white mb-1.5">
+                  Pendampingan Komunitas
+                </h3>
+                <p className="text-zinc-400 text-sm leading-relaxed">
+                  Bantuan setup awal, diskusi risk management, dan pusat bantuan
+                  terintegrasi di dashboard.
+                </p>
+              </div>
             </div>
-          )}
+          </div>
         </div>
       </section>
 
-      {/* Tools Section */}
-      <section className="py-16 md:py-24 border-t border-zinc-900">
-        <div className="container mx-auto px-4 mb-10 md:mb-16 text-center">
-          <h2 className="text-2xl md:text-5xl font-bold text-white mb-2 tracking-tight">Tools & Partner</h2>
-          <p className="text-zinc-500 text-sm">Teknologi terbaik untuk sukses Anda.</p>
+      {/* Services Showcase (native scroll, zero Lenis/Framer scroll-jacking) */}
+      <section className="py-16 md:py-24 bg-[#09090b]">
+        <div className="container mx-auto px-4 max-w-6xl">
+          <div className="max-w-2xl mb-10">
+            <h2 className="text-2xl md:text-4xl font-bold text-white mb-2 tracking-tight">
+              Layanan ArchiTrade
+            </h2>
+            <p className="text-zinc-400 text-sm sm:text-base">
+              Fasilitas edukasi dan eksekusi untuk mendukung aktivitas trading
+              Anda.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {mobileServices.map((item) => (
+              <div
+                key={item.title}
+                className="bg-[#111116] border border-white/10 p-5 rounded-xl flex flex-col"
+              >
+                <div className="relative h-44 w-full mb-4 rounded-lg overflow-hidden">
+                  <Image
+                    src={item.image}
+                    alt={item.title}
+                    fill
+                    loading="lazy"
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="object-cover"
+                  />
+                </div>
+                <h3 className="text-lg font-bold text-white mb-1.5">
+                  {item.title}
+                </h3>
+                <p className="text-zinc-400 text-sm mb-4 flex-1">
+                  {item.description}
+                </p>
+                <Link
+                  href={item.href}
+                  className="inline-flex items-center min-h-[44px] text-appPrimaryText hover:underline text-sm font-semibold"
+                >
+                  Buka Layanan
+                </Link>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Tools & Partner */}
+      <section className="py-16 md:py-24 border-t border-white/10 bg-[#0d0d14]">
+        <div className="container mx-auto px-4 max-w-6xl mb-10 md:mb-14">
+          <h2 className="text-2xl md:text-4xl font-bold text-white mb-2 tracking-tight">
+            Tools & Ekosistem Trading
+          </h2>
+          <p className="text-zinc-400 text-sm sm:text-base">
+            Platform dan perangkat pendukung yang digunakan dalam alur kerja
+            ArchiTrade.
+          </p>
         </div>
         <ToolsMarqueeWrapper />
       </section>
 
-      {/* Testimonials */}
-      <section className="py-16 md:py-24 bg-zinc-950/50">
-        <Testimonial />
-      </section>
-
       {/* FAQ Section */}
-      <section className="py-16 md:py-24">
+      <section className="py-16 md:py-24 bg-[#09090b]">
         <Faq />
       </section>
     </div>

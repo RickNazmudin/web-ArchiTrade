@@ -2,12 +2,19 @@
 import crypto from "crypto";
 
 const ALGORITHM = "aes-256-gcm";
-const ENCRYPTION_KEY = process.env.ENCRYPTION_KEY;
 
-// Pastikan key 32 bytes
-const key = Buffer.from((ENCRYPTION_KEY || "").padEnd(32, "0").slice(0, 32), "utf-8");
+function getEncryptionKey(): Buffer {
+  const secret = process.env.ENCRYPTION_KEY;
+  if (!secret || Buffer.byteLength(secret, "utf8") < 32) {
+    throw new Error(
+      "ENCRYPTION_KEY environment variable must be set and at least 32 bytes long",
+    );
+  }
+  return Buffer.from(secret, "utf8").subarray(0, 32);
+}
 
 export function encrypt(text: string): string {
+  const key = getEncryptionKey();
   const iv = crypto.randomBytes(16);
   const cipher = crypto.createCipheriv(ALGORITHM, key, iv);
 
@@ -23,6 +30,7 @@ export function encrypt(text: string): string {
 }
 
 export function decrypt(encryptedData: string): string {
+  const key = getEncryptionKey();
   const buffer = Buffer.from(encryptedData, "base64");
 
   const iv = buffer.subarray(0, 16);

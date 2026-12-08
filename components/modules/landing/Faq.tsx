@@ -34,7 +34,7 @@ export default function Faq() {
             <h2 className="text-3xl md:text-5xl font-bold text-white mb-4 tracking-tight">
               Pertanyaan Umum
             </h2>
-            <p className="text-zinc-500">
+            <p className="text-zinc-400">
               Temukan jawaban untuk pertanyaan yang paling sering diajukan.
             </p>
           </div>
@@ -43,20 +43,22 @@ export default function Faq() {
             {faqs.map((faq, index) => (
               <div
                 key={index}
-                className="border border-zinc-900 rounded-2xl overflow-hidden bg-zinc-950/50"
+                className="border border-white/10 rounded-xl overflow-hidden bg-[#111116]"
               >
                 <button
+                  type="button"
+                  aria-expanded={openIndex === index}
                   onClick={() => setOpenIndex(openIndex === index ? null : index)}
                   className="w-full px-6 py-5 text-left flex items-center justify-between group transition-colors hover:bg-zinc-900"
                 >
-                  <span className="text-lg font-medium text-zinc-200 group-hover:text-white transition-colors">
+                  <span className="text-lg font-medium text-zinc-100 group-hover:text-white transition-colors">
                     {faq.question}
                   </span>
                   <div className="flex-shrink-0 ml-4">
                     {openIndex === index ? (
-                      <Minus className="w-5 h-5 text-appPrimary" />
+                      <Minus className="w-5 h-5 text-appPrimaryText" aria-hidden="true" />
                     ) : (
-                      <Plus className="w-5 h-5 text-zinc-500 group-hover:text-white" />
+                      <Plus className="w-5 h-5 text-zinc-400 group-hover:text-white" aria-hidden="true" />
                     )}
                   </div>
                 </button>

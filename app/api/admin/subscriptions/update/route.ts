@@ -2,6 +2,12 @@ import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { createSupabaseAdmin } from "@/lib/supabase/server";
+import { z } from "zod";
+
+const updateSubscriptionSchema = z.object({
+  id: z.string().uuid(),
+  status: z.enum(["active", "suspended", "pending", "cancelled"]),
+});
 
 export async function POST(request: Request) {
   try {
@@ -43,11 +49,15 @@ export async function POST(request: Request) {
     }
 
     const body = await request.json();
-    const { id, status } = body;
-
-    if (!id || !status) {
-      return NextResponse.json({ error: "ID and status are required" }, { status: 400 });
+    const parsed = updateSubscriptionSchema.safeParse(body);
+    if (!parsed.success) {
+      return NextResponse.json(
+        { error: "Invalid subscription update payload" },
+        { status: 400 },
+      );
     }
+
+    const { id, status } = parsed.data;
 
     const adminClient = createSupabaseAdmin();
     if (!adminClient) {

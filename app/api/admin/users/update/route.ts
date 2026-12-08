@@ -2,6 +2,14 @@ import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { createSupabaseAdmin } from "@/lib/supabase/server";
+import { z } from "zod";
+
+const updateUserSchema = z.object({
+  id: z.string().uuid(),
+  full_name: z.string().trim().min(1).max(120).optional(),
+  phone: z.string().trim().max(30).optional().nullable(),
+  role: z.enum(["user", "admin"]),
+});
 
 export async function POST(request: Request) {
   try {
@@ -44,11 +52,15 @@ export async function POST(request: Request) {
     }
 
     const body = await request.json();
-    const { id, full_name, phone, role } = body;
-
-    if (!id) {
-      return NextResponse.json({ error: "User ID is required" }, { status: 400 });
+    const parsed = updateUserSchema.safeParse(body);
+    if (!parsed.success) {
+      return NextResponse.json(
+        { error: "Invalid request payload" },
+        { status: 400 },
+      );
     }
+
+    const { id, full_name, phone, role } = parsed.data;
 
     const adminClient = createSupabaseAdmin();
     if (!adminClient) {

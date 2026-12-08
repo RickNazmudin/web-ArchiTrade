@@ -81,7 +81,7 @@ export default function Header() {
     const handleScroll = () => {
       setScrolled(window.scrollY > 10);
     };
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
@@ -142,7 +142,7 @@ export default function Header() {
               className="text-xl md:text-2xl font-bold tracking-tight text-white"
               onClick={closeMenu}
             >
-              Archi<span className="text-appPrimary">Trade</span>
+              Archi<span className="text-appPrimaryText">Trade</span>
             </Link>
 
             {/* Desktop Navigation dengan Icon */}

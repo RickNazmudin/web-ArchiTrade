@@ -28,9 +28,9 @@ const eaFeatures = [
     desc: "Trading 24/5 tanpa intervensi manual",
   },
   {
-    icon: <TrendingUp className="w-8 h-8 text-appPrimary" />,
-    title: "Profit 20-40%/bulan",
-    desc: "Hasil konsisten dengan risiko terukur",
+    icon: <TrendingUp className="w-8 h-8 text-appPrimaryText" />,
+    title: "Parameter Terukur",
+    desc: "Aturan lot, Take Profit, dan trailing stop disesuaikan per tier modal",
   },
   {
     icon: <Zap className="w-8 h-8 text-appPrimary" />,
@@ -131,27 +131,27 @@ export default function ServicesPage() {
           {/* Tab Navigation */}
           <div className="flex justify-center mb-8 md:mb-12 gap-2 sm:gap-4 px-2">
             <button
+              type="button"
               onClick={() => setActiveTab("ebook")}
-              className={`flex-1 sm:flex-none px-4 sm:px-8 py-2.5 sm:py-3 rounded-full font-bold text-sm sm:text-base md:text-lg transition-all flex items-center justify-center gap-2 ${
+              className={`flex-1 sm:flex-none px-4 sm:px-8 py-2.5 sm:py-3 rounded-lg font-bold text-sm sm:text-base md:text-lg transition-colors flex items-center justify-center gap-2 ${
                 activeTab === "ebook"
-                  ? "bg-appPrimary text-black shadow-lg shadow-appPrimary/30"
-                  : "bg-zinc-800/50 text-zinc-300 hover:bg-zinc-700/50 border border-zinc-700"
+                  ? "bg-appPrimary text-white"
+                  : "bg-zinc-900 text-zinc-300 hover:bg-zinc-800 border border-zinc-700"
               }`}
             >
-              <div className="w-7 h-7 flex items-center justify-center bg-white/20 rounded-lg p-1">
-                <BookOpen className="w-5 h-5" />
-              </div>
-              Ebook Premium
+              <BookOpen className="w-5 h-5" aria-hidden="true" />
+              Ebook Panduan
             </button>
             <button
+              type="button"
               onClick={() => setActiveTab("ea")}
-              className={`flex-1 sm:flex-none px-4 sm:px-8 py-2.5 sm:py-3 rounded-full font-bold text-sm sm:text-base md:text-lg transition-all flex items-center justify-center gap-2 ${
+              className={`flex-1 sm:flex-none px-4 sm:px-8 py-2.5 sm:py-3 rounded-lg font-bold text-sm sm:text-base md:text-lg transition-colors flex items-center justify-center gap-2 ${
                 activeTab === "ea"
-                  ? "bg-appPrimary text-black shadow-lg shadow-appPrimary/30"
-                  : "bg-zinc-800/50 text-zinc-300 hover:bg-zinc-700/50 border border-zinc-700"
+                  ? "bg-appPrimary text-white"
+                  : "bg-zinc-900 text-zinc-300 hover:bg-zinc-800 border border-zinc-700"
               }`}
             >
-              <Bot className="w-5 h-5" /> EA Robot
+              <Bot className="w-5 h-5" aria-hidden="true" /> EA Robot
             </button>
           </div>
 
@@ -159,29 +159,27 @@ export default function ServicesPage() {
           {activeTab === "ebook" && (
             <div className="flex flex-col lg:flex-row items-center gap-6 md:gap-10 lg:gap-16">
               <div className="lg:w-1/2 space-y-5 md:space-y-7 lg:space-y-9 px-2 sm:px-0">
-                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tight text-center lg:text-left">
-                  <span className="bg-gradient-to-r from-appPrimary via-sky-400 to-appPrimary bg-clip-text text-transparent">
-                    Ebook Premium ArchiTrade
-                  </span>
+                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tight text-center lg:text-left text-white">
+                  Ebook Panduan Trading{" "}
+                  <span className="text-appPrimaryText">ArchiTrade</span>
                 </h1>
 
                 <p className="text-base sm:text-lg md:text-xl text-zinc-300 leading-relaxed text-center lg:text-left">
-                  Panduan lengkap trading dari nol hingga konsisten profit.
-                  Strategi price action, manajemen risiko, psikologi trading,
-                  dan setup yang sudah teruji.
+                  Panduan terstruktur dari dasar hingga eksekusi: price action,
+                  manajemen risiko, psikologi trading, dan contoh setup.
                 </p>
 
                 <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-5 my-4 md:my-6">
-                  <div className="flex items-baseline gap-2 sm:gap-3">
-                    <span className="text-zinc-600 line-through text-xl sm:text-2xl md:text-3xl">
-                      Rp.499.000
+                  <div className="flex items-baseline gap-2 sm:gap-3 tabular-nums">
+                    <span className="text-zinc-400 line-through text-xl sm:text-2xl md:text-3xl">
+                      Rp499.000
                     </span>
-                    <span className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-appPrimary">
-                      Rp.99.000
+                    <span className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-appPrimaryText">
+                      Rp99.000
                     </span>
                   </div>
-                  <span className="px-3 py-1.5 bg-zinc-800/60 rounded-full text-xs sm:text-sm font-medium text-zinc-300 text-center">
-                    Diskon 66% – 100 pembeli pertama
+                  <span className="px-3 py-1.5 bg-zinc-800/80 rounded-lg text-xs sm:text-sm font-medium text-zinc-200 text-center">
+                    Akses penuh materi PDF &amp; pembaruan
                   </span>
                 </div>
 
@@ -190,7 +188,7 @@ export default function ServicesPage() {
                     href="https://wa.me/6289617257030?text=Halo%20Admin,%20saya%20tertarik%20beli%20Ebook%20Premium%20ArchiTrade%20dengan%20harga%20Rp99.000%20Bisa%20langsung%20proses%20ya!"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex justify-center items-center bg-appPrimary hover:bg-appPrimary/90 text-black font-bold text-base sm:text-lg md:text-xl py-3 sm:py-4 px-6 sm:px-9 rounded-xl transition shadow-xl shadow-appPrimary/25"
+                    className="inline-flex justify-center items-center bg-appPrimary hover:bg-appPrimary/90 text-white font-bold text-base sm:text-lg md:text-xl py-3 sm:py-4 px-6 sm:px-9 rounded-lg transition"
                   >
                     Beli Ebook Sekarang
                   </a>
@@ -274,34 +272,26 @@ export default function ServicesPage() {
             <div className="space-y-6 md:space-y-8 lg:space-y-12 px-2 sm:px-0">
               {/* Hero Section EA */}
               <div className="text-center space-y-3 md:space-y-4 lg:space-y-6">
-                <div className="inline-flex items-center gap-2 bg-zinc-800/50 px-3 py-1.5 md:px-4 md:py-2 rounded-full">
-                  <Bot className="w-6 h-6 text-appPrimary" />
-                  <span className="text-xs sm:text-sm font-medium text-appPrimary">
-                    Premium Trading Bot
-                  </span>
-                </div>
-                <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-black tracking-tight px-2">
-                  <span className="bg-gradient-to-r from-appPrimary via-yellow-400 to-appPrimary bg-clip-text text-transparent">
-                    EA Robot Trading
-                  </span>
+                <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight px-2 text-white">
+                  EA Robot Trading{" "}
+                  <span className="text-appPrimaryText">ArchiTrade</span>
                 </h1>
-                <p className="text-sm sm:text-base md:text-lg lg:text-xl text-zinc-300 max-w-3xl mx-auto px-4">
-                  Profit konsisten 20-40% per bulan • Minimal modal $100 • Free
-                  VPS + Setup
+                <p className="text-sm sm:text-base md:text-lg text-zinc-300 max-w-3xl mx-auto px-4">
+                  Eksekusi otomatis MT5 • Minimal modal $100 • Free VPS + Setup
                 </p>
               </div>
 
               {/* Price Card */}
-              <div className="max-w-md mx-auto bg-gradient-to-br from-zinc-900 to-black rounded-2xl md:rounded-3xl border border-appPrimary/30 p-5 md:p-8 text-center shadow-2xl">
+              <div className="max-w-md mx-auto bg-[#111116] rounded-xl border border-appPrimary/40 p-6 md:p-8 text-center">
                 <p className="text-zinc-400 text-sm md:text-base mb-2">
                   Harga Lisensi
                 </p>
-                <div className="flex items-baseline justify-center gap-2 md:gap-3 mb-3 md:mb-4">
-                  <span className="text-zinc-600 line-through text-xl md:text-2xl">
-                    Rp.1.000.000
+                <div className="flex items-baseline justify-center gap-2 md:gap-3 mb-3 md:mb-4 tabular-nums">
+                  <span className="text-zinc-400 line-through text-xl md:text-2xl">
+                    Rp1.000.000
                   </span>
-                  <span className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-appPrimary">
-                    Rp.500.000
+                  <span className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-appPrimaryText">
+                    Rp500.000
                   </span>
                 </div>
                 <p className="text-zinc-400 text-xs md:text-sm mb-5 md:mb-6">
@@ -311,7 +301,7 @@ export default function ServicesPage() {
                   href="https://wa.me/6289617257030?text=Halo%20Admin,%20saya%20tertarik%20beli%20EA%20Robot%20Trading%20ArchiTrade%20harga%20Rp500.000%20dengan%20free%20VPS%20dan%20setup.%20Mohon%20informasi%20lebih%20lanjut!"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex justify-center items-center bg-appPrimary hover:bg-appPrimary/90 text-black font-bold text-base sm:text-lg md:text-xl py-3 md:py-4 px-6 md:px-12 rounded-xl transition shadow-xl shadow-appPrimary/25 w-full"
+                  className="inline-flex justify-center items-center bg-appPrimary hover:bg-appPrimary/90 text-white font-bold text-base sm:text-lg md:text-xl py-3 md:py-4 px-6 md:px-12 rounded-lg transition w-full"
                 >
                   Beli EA Sekarang
                 </a>
@@ -368,8 +358,8 @@ export default function ServicesPage() {
                         <div className="text-base sm:text-lg md:text-xl font-bold text-white mb-1 md:mb-2">
                           {tier.modal}
                         </div>
-                        <div className="mb-2 md:mb-4">
-                          <span className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-appPrimary">
+                        <div className="mb-2 md:mb-4 tabular-nums">
+                          <span className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-appPrimaryText">
                             {tier.shareProfit}
                           </span>
                           <span className="text-xs md:text-sm text-zinc-400">
@@ -377,7 +367,7 @@ export default function ServicesPage() {
                             sharing profit
                           </span>
                         </div>
-                        <div className="text-xs md:text-sm text-zinc-500 mb-3 md:mb-4">
+                        <div className="text-xs md:text-sm text-zinc-400 mb-3 md:mb-4">
                           Profit bersih dibagi per bulan
                         </div>
                         <a
@@ -428,21 +418,21 @@ export default function ServicesPage() {
                   href="https://wa.me/6289617257030?text=Halo%20Admin,%20saya%20tertarik%20dengan%20EA%20Robot%20Trading%20ArchiTrade.%20Mohon%20info%20demo%20dan%20detail%20lebih%20lanjut!"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-3 bg-gradient-to-r from-appPrimary to-appPrimary/80 hover:from-appPrimary/90 hover:to-appPrimary text-black font-bold text-base md:text-lg py-4 px-8 rounded-2xl transition shadow-xl"
+                  className="inline-flex items-center gap-3 bg-appPrimary hover:bg-appPrimary/90 text-white font-bold text-base md:text-lg py-3.5 px-8 rounded-lg transition"
                 >
                   Tanya Lebih Lanjut via WhatsApp
-                  <ArrowRight className="w-5 h-5" />
+                  <ArrowRight className="w-5 h-5" aria-hidden="true" />
                 </a>
               </div>
 
               {/* Bonus Info */}
-              <div className="bg-gradient-to-r from-appPrimary/10 to-transparent rounded-2xl p-6 border border-appPrimary/20 text-center">
+              <div className="bg-[#111116] rounded-xl p-6 border border-appPrimary/30 text-center">
                 <p className="text-sm text-zinc-300">
-                  <Gift className="inline w-5 h-5 mr-2 text-appPrimary" />
-                  <span className="font-bold text-appPrimary">
-                    Bonus Eksklusif:
+                  <Gift className="inline w-5 h-5 mr-2 text-appPrimaryText" aria-hidden="true" />
+                  <span className="font-bold text-appPrimaryText">
+                    Termasuk Paket:
                   </span>{" "}
-                  Free konsultasi 1 bulan + Update EA Lifetime + Grup Trader VIP
+                  Konsultasi setup 1 bulan + Update EA Lifetime + Grup Trader
                 </p>
               </div>
             </div>
